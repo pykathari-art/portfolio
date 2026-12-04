@@ -1,0 +1,1142 @@
+/* =========================================================
+   style.css  -  one stylesheet shared by every page
+   ---------------------------------------------------------
+   1.  Theme variables (dark and light)
+   2.  Reset and base styles
+   3.  Layout helpers
+   4.  Navigation bar
+   5.  Buttons, tags and icons
+   6.  Home page
+   7.  Bio Data page
+   8.  Resume page
+   9.  Projects page
+   10. Contact page
+   11. Footer
+   12. Larger screens (media queries)
+   13. Print styles (A4)
+   14. Reduced motion
+   ========================================================= */
+
+
+/* ---------- 1. Theme variables ---------- */
+
+/* CSS variables are declared once and reused with var(--name).
+   Dark "Circuit Board" (deep green and gold) is the default theme.
+   To try other colors, change only the values in this section.
+   Slate and Sky-Blue dark values: --bg #0f172a, --surface #1e293b,
+   --accent #38bdf8, --on-accent #0f172a, --border #334155 */
+:root {
+  --bg: #0b1d1a;
+  --surface: #132e29;
+  --accent: #f2b84b;
+  --accent-strong: #ffd27a;   /* hover color */
+  --on-accent: #1c1403;       /* text placed on top of the accent */
+  --text: #e3eee9;
+  --heading: #f6fbf8;
+  --muted: #a6c0b7;
+  --border: #2c4d45;
+  --danger: #ffada3;
+  --success: #8ee6b0;
+
+  /* One color for each kind of skill or project */
+  --cat-code: #7cc7ff;        /* blue */
+  --cat-embedded: #f2b84b;    /* gold */
+  --cat-security: #ff9e8a;    /* coral */
+  --cat-health: #d3a6ff;      /* violet */
+  --cat-tools: #6fe0b5;       /* mint */
+  --pad: #f2b84b;             /* solder pads around the avatar */
+
+  --radius: 12px;
+  --nav-height: 4rem;
+
+  color-scheme: dark;         /* makes browser controls dark too */
+}
+
+/* script.js sets data-theme="light" on <html>, which swaps the colors.
+   The colors are darker here so text stays readable on white. */
+:root[data-theme="light"] {
+  --bg: #f2f7f4;
+  --surface: #ffffff;
+  --accent: #0d6b57;
+  --accent-strong: #084c3d;
+  --on-accent: #ffffff;
+  --text: #1d2f2a;
+  --heading: #0b1d1a;
+  --muted: #4a635b;
+  --border: #c7d9d2;
+  --danger: #b42318;
+  --success: #146c3a;
+
+  --cat-code: #1d5fa8;
+  --cat-embedded: #855400;
+  --cat-security: #ad3a28;
+  --cat-health: #7a3cb0;
+  --cat-tools: #0d6b57;
+  --pad: #d4941a;
+
+  color-scheme: light;
+}
+
+
+/* ---------- 2. Reset and base styles ---------- */
+
+/* border-box: padding and border are included in an element's width */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 1rem);
+}
+
+body {
+  /* System fonts: nothing to download, no CDN */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.65;
+  background: var(--bg);
+  color: var(--text);
+  transition: background-color 0.25s, color 0.25s;
+
+  /* Column layout keeps the footer at the bottom on short pages */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+h1, h2, h3, h4 {
+  color: var(--heading);
+  line-height: 1.2;
+}
+
+h1 { font-size: clamp(2.25rem, 8vw, 3.75rem); letter-spacing: -0.025em; }
+h2 { font-size: 1.6rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; }
+
+p { max-width: 68ch; }         /* short lines are easier to read */
+
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+  transition: color 0.2s;
+}
+
+a:hover { color: var(--accent-strong); }
+
+img, svg {
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+ul, ol { padding-left: 1.25rem; }
+
+/* Visible focus ring for keyboard users (accessibility) */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Elements with the "hidden" attribute must always stay hidden */
+[hidden] { display: none !important; }
+
+/* Shown only when printing (see section 13) */
+.print-only { display: none; }
+
+/* Read by screen readers but not visible */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* "Skip to content" link: off screen until it receives keyboard focus */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 200;
+  padding: 0.6rem 1rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 8px;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+  color: var(--on-accent);
+}
+
+
+/* ---------- 3. Layout helpers ---------- */
+
+.container {
+  width: 100%;
+  max-width: 1040px;
+  margin-inline: auto;          /* centers the box */
+  padding-inline: 1rem;         /* side gutter on phones */
+}
+
+.section { padding-block: 2.5rem; }
+
+.section + .section { border-top: 1px solid var(--border); }
+
+.section h2 { margin-bottom: 1.25rem; }
+
+.page-intro { padding-block: 2.5rem 0.5rem; }
+
+.page-intro h1 {
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  margin-bottom: 0.75rem;
+}
+
+.lead {
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+
+/* ---------- 4. Navigation bar ---------- */
+
+.site-header {
+  position: sticky;             /* stays at the top while scrolling */
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+  display: flex;
+  flex-wrap: wrap;              /* lets the mobile menu drop to a new row */
+  align-items: center;
+  column-gap: 0.75rem;
+  min-height: var(--nav-height);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--heading);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brand svg { width: 2.25rem; height: 2.25rem; }
+
+.brand-circle { fill: var(--accent); }
+
+.brand-text {
+  fill: var(--on-accent);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.brand-name { display: none; }  /* shown on wider screens */
+
+.nav-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;            /* pushes the buttons to the right */
+}
+
+.icon-btn {
+  display: none;                /* only useful when JavaScript is running */
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.icon-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* script.js adds the class "js" to <html>.
+   If JavaScript is missing, these buttons stay hidden and the
+   full menu stays visible, so the site still works. */
+.js .icon-btn { display: inline-flex; }
+
+/* Show the sun in dark mode and the moon in light mode */
+.icon-moon { display: none; }
+:root[data-theme="light"] .icon-moon { display: block; }
+:root[data-theme="light"] .icon-sun { display: none; }
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  list-style: none;
+  padding: 0 0 0.75rem;
+}
+
+.js .nav-menu { display: none; }          /* closed on phones */
+.js .nav-menu.is-open { display: flex; }  /* opened by the hamburger */
+
+.nav-menu a {
+  display: block;
+  padding: 0.65rem 0.75rem;
+  color: var(--text);
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-menu a:hover {
+  background: var(--surface);
+  color: var(--accent);
+}
+
+/* aria-current marks the page you are on */
+.nav-menu a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 700;
+  background: var(--surface);
+}
+
+
+/* ---------- 5. Buttons, tags and icons ---------- */
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.2rem;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn-primary:hover {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: var(--on-accent);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent);
+}
+
+.btn-outline:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Small rounded labels, e.g. skill names */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+}
+
+.tag {
+  padding: 0.2rem 0.75rem;
+  font-size: 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+/* Category colors: each class sets --cat, and the styles that use
+   var(--cat, var(--accent)) pick it up (--accent is the fallback). */
+.cat-code     { --cat: var(--cat-code); }
+.cat-embedded { --cat: var(--cat-embedded); }
+.cat-security { --cat: var(--cat-security); }
+.cat-health   { --cat: var(--cat-health); }
+.cat-tools    { --cat: var(--cat-tools); }
+
+/* All inline SVG icons share this style.
+   "currentColor" means the icon uses the surrounding text color. */
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+/* ---------- 6. Home page ---------- */
+
+.hero {
+  display: flex;
+  flex-direction: column-reverse;   /* phones: avatar above the text */
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding-block: 2.5rem 3rem;
+}
+
+.hero h1 { margin-bottom: 0.75rem; }
+
+.tagline {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.hero .lead { margin-bottom: 1.75rem; }
+
+/* Circular "SK" avatar with circuit-board traces around it */
+.avatar {
+  width: min(12rem, 60vw);
+  height: auto;
+  flex-shrink: 0;
+}
+
+.avatar-circle {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.avatar-text {
+  fill: var(--heading);
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.trace {
+  fill: none;
+  stroke: var(--cat-tools);
+  stroke-width: 2;
+  opacity: 0.75;
+  /* pathLength="1" in the HTML lets one dash cover the whole line.
+     Animating the offset from 1 to 0 makes the line "draw" itself. */
+  stroke-dasharray: 1;
+  animation: draw-trace 1.2s ease-out both;
+}
+
+.pad { fill: var(--pad); }
+
+@keyframes draw-trace {
+  from { stroke-dashoffset: 1; }
+  to   { stroke-dashoffset: 0; }
+}
+
+.intro p { margin-bottom: 1rem; }
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: 1fr;       /* one column on phones */
+  gap: 1rem;
+}
+
+.skill-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--cat, var(--accent));
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  transition: border-color 0.2s;
+}
+
+.skill-card:hover { border-color: var(--cat, var(--accent)); }
+
+.skill-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+
+.skill-card h3 .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--cat, var(--accent));
+}
+
+
+/* ---------- 7. Bio Data page ---------- */
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.75rem 0.9rem;
+  text-align: left;
+  vertical-align: top;
+  border: 1px solid var(--border);
+  overflow-wrap: anywhere;          /* long e-mail addresses can wrap */
+}
+
+.data-table th { color: var(--heading); }
+
+.bio-table th { width: 38%; }
+
+.personal-details {
+  margin-top: 1rem;
+}
+
+.personal-details dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1.5rem;
+}
+
+.personal-details dt { font-weight: 700; }
+
+/* Education timeline: a vertical line with a dot for each entry */
+.timeline {
+  list-style: none;
+  padding-left: 1.5rem;
+  border-left: 2px solid var(--border);
+  margin-left: 0.5rem;
+}
+
+.timeline li {
+  position: relative;
+  padding-bottom: 1.75rem;
+}
+
+.timeline li:last-child { padding-bottom: 0; }
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.5rem - 8px);
+  top: 0.3rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 3px solid var(--accent);
+}
+
+.timeline li.current::before { background: var(--accent); }
+
+.score {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.muted { color: var(--muted); }
+
+.two-column {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.two-column h3 { margin-bottom: 0.75rem; }
+
+.icon-list {
+  list-style: none;
+  padding: 0;
+}
+
+.icon-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.4rem;
+}
+
+.icon-list .icon { color: var(--accent); }
+
+
+/* ---------- 8. Resume page ---------- */
+
+.resume-toolbar {
+  display: none;                    /* needs JavaScript */
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-block: 1.25rem;
+}
+
+.js .resume-toolbar { display: flex; }
+
+/* Two buttons joined together to look like a switch */
+.segmented {
+  display: inline-flex;
+  padding: 0.25rem;
+  gap: 0.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.resume-tab {
+  min-height: 2.5rem;
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  font-weight: 600;
+  background: transparent;
+  color: var(--text);
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.resume-tab:hover { color: var(--accent); }
+
+.resume-tab[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* The "sheet of paper" */
+.sheet {
+  max-width: 820px;
+  margin: 1rem auto 3rem;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* With JavaScript, only the view having "is-active" is shown */
+.js .resume-view:not(.is-active) { display: none; }
+
+.sheet-header {
+  padding-bottom: 0.9rem;
+  border-bottom: 3px solid var(--accent);
+}
+
+.sheet-header h2 { font-size: 1.9rem; }
+
+.contact-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.25rem;
+  list-style: none;
+  padding: 0;
+  margin-top: 0.4rem;
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.sheet-section { margin-top: 1.4rem; }
+
+.sheet-section h3 {
+  color: var(--accent);
+  padding-bottom: 0.25rem;
+  margin-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.sheet-section h4 { font-size: 1rem; }
+
+.sheet-section p { max-width: none; }
+
+.entry { margin-bottom: 0.75rem; }
+
+.entry:last-child { margin-bottom: 0; }
+
+.entry a { overflow-wrap: anywhere; }
+
+.entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;   /* title left, detail right */
+  gap: 0 1rem;
+}
+
+.skill-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.1rem 1rem;
+}
+
+.skill-list dt { font-weight: 700; color: var(--heading); }
+
+.skill-list dd { margin-bottom: 0.4rem; }
+
+/* If a table is ever too wide, it scrolls inside this box */
+.table-wrap { overflow-x: auto; }
+
+.cv-table { font-size: 0.85rem; }
+
+.cv-table th,
+.cv-table td {
+  padding: 0.5rem;
+  overflow-wrap: normal;            /* never break a word in the middle */
+}
+
+.signature-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+
+/* ---------- 9. Projects page ---------- */
+
+.filter-bar {
+  display: none;                    /* filtering needs JavaScript */
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.js .filter-bar { display: flex; }
+
+.filter-btn {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.1rem;
+  font: inherit;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--cat, var(--accent));
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.filter-btn:hover { transform: translateY(-2px); }
+
+.filter-btn[aria-pressed="true"] {
+  background: var(--cat, var(--accent));
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+.filter-status {
+  margin-bottom: 1rem;
+  font-size: 0.92rem;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--cat, var(--accent));
+  border-radius: var(--radius);
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--cat, var(--accent));
+}
+
+.project-card > .icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--cat, var(--accent));
+}
+
+.project-card h3 { overflow-wrap: anywhere; }
+
+.project-card .tag {
+  color: var(--cat, var(--accent));
+  border-color: var(--cat, var(--accent));
+}
+
+/* margin-top: auto pushes the button to the bottom of each card */
+.card-actions { margin-top: auto; }
+
+.details-btn { display: none; }     /* the pop-up needs JavaScript */
+.js .details-btn { display: inline-flex; }
+
+.project-card .btn-outline {
+  color: var(--cat, var(--accent));
+  border-color: var(--cat, var(--accent));
+}
+
+.project-card .btn-outline:hover {
+  background: var(--cat, var(--accent));
+  color: var(--on-accent);
+}
+
+/* Pop-up window built with the HTML <dialog> element */
+.modal {
+  margin: auto;                     /* centres the pop-up */
+  width: min(92vw, 36rem);
+  max-height: 88vh;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+}
+
+/* Padding lives on the inner box, so a click that lands on the
+   <dialog> itself can only be a click on the dark backdrop */
+.modal-inner { padding: 1.5rem; }
+
+.modal::backdrop { background: rgba(3, 14, 12, 0.78); }
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.modal-header h2 {
+  font-size: 1.35rem;
+  overflow-wrap: anywhere;
+}
+
+.modal-header .icon-btn { display: inline-flex; flex-shrink: 0; }
+
+.modal-body > * + * { margin-top: 1rem; }
+
+.modal .btn-row { margin-top: 1.5rem; }
+
+/* Stops the page behind the pop-up from scrolling */
+body.modal-open { overflow: hidden; }
+
+
+/* ---------- 10. Contact page ---------- */
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.field { margin-bottom: 1rem; }
+
+.field label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  font: inherit;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: border-color 0.2s;
+}
+
+.field textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.field input:hover,
+.field textarea:hover { border-color: var(--accent); }
+
+/* Red border and message when validation fails */
+.field.has-error input,
+.field.has-error textarea { border-color: var(--danger); }
+
+.field-error {
+  min-height: 1.4rem;              /* reserves space so the form does not jump */
+  font-size: 0.9rem;
+  color: var(--danger);
+}
+
+.form-note {
+  margin-bottom: 1rem;
+  font-size: 0.92rem;
+}
+
+.form-status {
+  margin-top: 1rem;
+  color: var(--success);
+  font-weight: 600;
+}
+
+.form-status.is-error { color: var(--danger); }
+
+.social-links {
+  list-style: none;
+  padding: 0;
+}
+
+.social-links li { margin-bottom: 0.75rem; }
+
+/* .contact-item looks like a link box but is plain text */
+.social-links a,
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.social-links .icon { color: var(--cat, var(--accent)); }
+
+.social-links a:hover {
+  border-color: var(--cat, var(--accent));
+  color: var(--text);
+  transform: translateX(4px);
+}
+
+
+/* ---------- 11. Footer ---------- */
+
+.site-footer {
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-block: 0.35rem;
+}
+
+
+/* ---------- 12. Larger screens ---------- */
+/* Mobile-first: everything above is for phones.
+   These rules ADD to it when the screen is wide enough. */
+
+@media (min-width: 600px) {
+  .brand-name { display: inline; }
+
+  .skill-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .two-column { grid-template-columns: 1fr 1fr; }
+
+  .skill-list { grid-template-columns: 12rem 1fr; }
+
+  .sheet { padding: 2.5rem; }
+
+  .cv-table { font-size: 0.92rem; }
+
+  .cv-table th,
+  .cv-table td { padding: 0.75rem 0.9rem; }
+
+  .project-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 820px) {
+  /* Full menu in one row, no hamburger */
+  .js .nav-toggle { display: none; }
+
+  .nav-menu,
+  .js .nav-menu {
+    display: flex;
+    flex-direction: row;
+    gap: 0.25rem;
+    width: auto;
+    padding: 0;
+  }
+
+  .hero {
+    flex-direction: row;            /* text left, avatar right */
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    padding-block: 5rem;
+  }
+
+  .avatar { width: 19rem; }
+
+  .project-grid { grid-template-columns: repeat(3, 1fr); }
+
+  .contact-layout { grid-template-columns: 3fr 2fr; }
+}
+
+
+/* ---------- 13. Print styles (A4) ---------- */
+/* Used by "Print / Save as PDF" and by Ctrl + P */
+
+@page {
+  size: A4;
+  margin: 12mm 14mm;
+}
+
+@media print {
+  /* Always print dark text on white paper, whatever the theme */
+  :root,
+  :root[data-theme="light"] {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --accent: #0b5343;
+    --text: #111827;
+    --heading: #000000;
+    --muted: #374151;
+    --border: #9ca3af;
+    --cat-code: #0b5343;
+    --cat-embedded: #0b5343;
+    --cat-security: #0b5343;
+    --cat-health: #0b5343;
+    --cat-tools: #0b5343;
+    --pad: #0b5343;
+    color-scheme: light;
+  }
+
+  html { font-size: 14px; }          /* every rem value shrinks with this */
+
+  body {
+    display: block;
+    min-height: 0;
+    line-height: 1.38;
+    transition: none;
+  }
+
+  /* Hide things that make no sense on paper */
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .no-print,
+  .resume-toolbar,
+  .js .resume-toolbar { display: none !important; }
+
+  .print-only { display: block !important; }
+
+  .container {
+    max-width: none;
+    padding: 0;
+  }
+
+  p { max-width: none; }
+
+  .page-intro { padding-top: 0; }
+
+  .page-intro h1 { font-size: 1.8rem; margin-bottom: 0.4rem; }
+
+  .lead { font-size: 1rem; }
+
+  .section { padding-block: 0.7rem; }
+
+  .section h2 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+
+  .icon-list li { padding-block: 0.1rem; }
+
+  .sheet {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .sheet-section { margin-top: 0.85rem; }
+
+  .sheet-section h3 { margin-bottom: 0.4rem; }
+
+  .entry { margin-bottom: 0.45rem; }
+
+  .skill-list { grid-template-columns: 12rem 1fr; }
+
+  .skill-list dd { margin-bottom: 0.1rem; }
+
+  .two-column { grid-template-columns: 1fr 1fr; }
+
+  .table-wrap { overflow: visible; }
+
+  .data-table th,
+  .data-table td,
+  .cv-table th,
+  .cv-table td { padding: 0.3rem 0.55rem; }
+
+  .timeline li { padding-bottom: 0.5rem; }
+
+  /* Do not split a heading from its text, or cut a block in half */
+  h2, h3, h4 { break-after: avoid; }
+
+  .entry,
+  .keep-together,
+  tr { break-inside: avoid; }
+
+  a {
+    color: var(--text);
+    text-decoration: none;
+  }
+}
+
+
+/* ---------- 14. Reduced motion ---------- */
+/* Respects the user's "reduce motion" system setting */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

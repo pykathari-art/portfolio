@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the layout fit phone screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Sagar S Kathari, a Computer Science and Engineering student interested in embedded hardware and network security.">
+  <title>Sagar S Kathari | Home</title>
+  <!-- Browser tab icon written as inline SVG, so no image file is needed -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='18' fill='%23f2b84b'/%3E%3Ctext x='18' y='23' text-anchor='middle' font-family='Arial' font-size='15' font-weight='bold' fill='%231c1403'%3ESK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <!-- Loaded in the head so the saved theme is applied before the page is drawn -->
+  <script src="script.js"></script>
+</head>
+<body>
+  <!-- Lets keyboard users jump past the menu -->
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- ===== Navigation bar (repeated on every page) ===== -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 36 36" aria-hidden="true">
+          <circle class="brand-circle" cx="18" cy="18" r="18"/>
+          <text class="brand-text" x="18" y="23" text-anchor="middle">SK</text>
+        </svg>
+        <span class="brand-name">Sagar S Kathari</span>
+        <span class="visually-hidden">Go to home page</span>
+      </a>
+
+      <div class="nav-actions">
+        <!-- Light / dark theme button -->
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light theme">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>
+          </svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>
+          </svg>
+        </button>
+
+        <!-- Hamburger button, shown only on small screens -->
+        <button type="button" id="nav-toggle" class="icon-btn nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+
+      <ul id="nav-menu" class="nav-menu">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="about.html">Bio Data</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== Main content ===== -->
+  <main id="main-content">
+
+    <!-- Hero: the first thing a visitor sees -->
+    <section class="container hero" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <h1 id="hero-title">Sagar S Kathari</h1>
+        <p class="tagline">CSE Student | Embedded &amp; Networking Enthusiast</p>
+        <p class="lead">I build microcontroller-based IoT systems, study how network protocols behave, and turn ideas into working prototypes.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="projects.html">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            </svg>
+            View Projects
+          </a>
+          <!-- "?download=cv" tells script.js to open the academic CV and the print box -->
+          <a class="btn btn-outline" href="resume.html?download=cv">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>
+            </svg>
+            Download CV
+          </a>
+        </div>
+      </div>
+
+      <!-- Circular "SK" avatar drawn with SVG: a circle, circuit traces and solder pads -->
+      <svg class="avatar" viewBox="0 0 240 240" role="img" aria-label="SK, the initials of Sagar S Kathari">
+        <path class="trace" pathLength="1" d="M120 48V18"/>
+        <path class="trace" pathLength="1" d="M171 69l22-22h22"/>
+        <path class="trace" pathLength="1" d="M192 120h30"/>
+        <path class="trace" pathLength="1" d="M171 171l19 19v24"/>
+        <path class="trace" pathLength="1" d="M120 192v30"/>
+        <path class="trace" pathLength="1" d="M69 171l-22 22H25"/>
+        <path class="trace" pathLength="1" d="M48 120H18"/>
+        <path class="trace" pathLength="1" d="M69 69L50 50V26"/>
+
+        <circle class="pad" cx="120" cy="14" r="5"/>
+        <circle class="pad" cx="220" cy="47" r="5"/>
+        <circle class="pad" cx="227" cy="120" r="5"/>
+        <circle class="pad" cx="190" cy="219" r="5"/>
+        <circle class="pad" cx="120" cy="227" r="5"/>
+        <circle class="pad" cx="20" cy="193" r="5"/>
+        <circle class="pad" cx="13" cy="120" r="5"/>
+        <circle class="pad" cx="50" cy="21" r="5"/>
+
+        <circle class="avatar-circle" cx="120" cy="120" r="72"/>
+        <text class="avatar-text" x="120" y="140" text-anchor="middle">SK</text>
+      </svg>
+    </section>
+
+    <!-- Short introduction -->
+    <section class="container section intro" aria-labelledby="intro-title">
+      <h2 id="intro-title">About me</h2>
+      <p>I am a Computer Science and Engineering undergraduate at SKSVMACET, passionate about embedded hardware, network security and full-stack development.</p>
+      <p>I am always looking to solve real-world engineering problems through clean code and hands-on hardware integration.</p>
+      <p><a href="about.html">Read my full bio data</a></p>
+    </section>
+
+    <!-- Skills highlights: CSS Grid, 1 column on phones and 2 on wider screens -->
+    <section class="container section" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <div class="skill-grid">
+
+        <article class="skill-card cat-code">
+          <h3>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>
+            </svg>
+            Programming
+          </h3>
+          <ul class="tag-list">
+            <li class="tag">C++</li>
+            <li class="tag">Java</li>
+            <li class="tag">Python</li>
+            <li class="tag">HTML</li>
+            <li class="tag">CSS</li>
+            <li class="tag">JavaScript</li>
+          </ul>
+        </article>
+
+        <article class="skill-card cat-embedded">
+          <h3>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="6" y="6" width="12" height="12" rx="2"/>
+              <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>
+            </svg>
+            Embedded and IoT
+          </h3>
+          <ul class="tag-list">
+            <li class="tag">Arduino</li>
+            <li class="tag">ESP32</li>
+            <li class="tag">Mosquitto (MQTT)</li>
+          </ul>
+        </article>
+
+        <article class="skill-card cat-security">
+          <h3>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM9 12l2 2 4-4"/>
+            </svg>
+            Networking and security
+          </h3>
+          <ul class="tag-list">
+            <li class="tag">Wireshark</li>
+            <li class="tag">Scapy</li>
+          </ul>
+        </article>
+
+        <article class="skill-card cat-tools">
+          <h3>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <ellipse cx="12" cy="5" rx="8" ry="3"/>
+              <path d="M4 5v14c0 1.700 3.600 3 8 3s8-1.300 8-3V5M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3"/>
+            </svg>
+            Tools and databases
+          </h3>
+          <ul class="tag-list">
+            <li class="tag">Git</li>
+            <li class="tag">DBMS</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer (repeated on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Sagar S Kathari</p>
+      <ul class="footer-links">
+        <li><a href="mailto:sagarkathari18@gmail.com">Email</a></li>
+        <li><a href="https://github.com/pykathari-art" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/sagar-kathari-929212338" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

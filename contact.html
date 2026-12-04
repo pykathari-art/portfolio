@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Sagar S Kathari by email, GitHub or LinkedIn.">
+  <title>Sagar S Kathari | Contact</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='18' fill='%23f2b84b'/%3E%3Ctext x='18' y='23' text-anchor='middle' font-family='Arial' font-size='15' font-weight='bold' fill='%231c1403'%3ESK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- ===== Navigation bar ===== -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 36 36" aria-hidden="true">
+          <circle class="brand-circle" cx="18" cy="18" r="18"/>
+          <text class="brand-text" x="18" y="23" text-anchor="middle">SK</text>
+        </svg>
+        <span class="brand-name">Sagar S Kathari</span>
+        <span class="visually-hidden">Go to home page</span>
+      </a>
+
+      <div class="nav-actions">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light theme">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>
+          </svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>
+          </svg>
+        </button>
+
+        <button type="button" id="nav-toggle" class="icon-btn nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+
+      <ul id="nav-menu" class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">Bio Data</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container">
+
+    <div class="page-intro">
+      <h1>Contact</h1>
+      <p class="lead">Write to me about internships, projects or hackathons.</p>
+    </div>
+
+    <div class="section contact-layout">
+
+      <!-- ===== Contact form ===== -->
+      <section aria-labelledby="form-title">
+        <h2 id="form-title">Send a message</h2>
+        <p class="form-note muted">All fields are required. Sending opens your email app with the message filled in.</p>
+
+        <!-- action="mailto:" is the fallback used only if JavaScript is off -->
+        <form id="contact-form" action="mailto:sagarkathari18@gmail.com" method="post" enctype="text/plain">
+
+          <!-- Each field has: a label, an input and an empty line for its error message.
+               aria-describedby connects the input to that message. -->
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required minlength="2" aria-describedby="name-error">
+            <p class="field-error" id="name-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+            <p class="field-error" id="email-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" required minlength="3" maxlength="100" aria-describedby="subject-error">
+            <p class="field-error" id="subject-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required minlength="10" maxlength="1000" aria-describedby="message-error"></textarea>
+            <p class="field-error" id="message-error"></p>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Send message</button>
+
+          <!-- Result of pressing the button appears here (no alert boxes) -->
+          <p id="form-status" class="form-status" role="status"></p>
+        </form>
+      </section>
+
+      <!-- ===== Social links ===== -->
+      <section aria-labelledby="social-title">
+        <h2 id="social-title">Find me online</h2>
+        <ul class="social-links">
+          <li>
+            <a class="cat-embedded" href="mailto:sagarkathari18@gmail.com">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="M3 7l9 6 9-6"/>
+              </svg>
+              <span>Email<br>sagarkathari18@gmail.com</span>
+            </a>
+          </li>
+          <li>
+            <a class="cat-tools" href="https://github.com/pykathari-art" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="6" cy="5" r="2.500"/>
+                <circle cx="6" cy="19" r="2.500"/>
+                <circle cx="18" cy="8" r="2.500"/>
+                <path d="M6 7.500v9M18 10.500c0 4-6 3-11 6.500"/>
+              </svg>
+              <span>GitHub<br>pykathari-art</span>
+            </a>
+          </li>
+          <li>
+            <a class="cat-code" href="https://www.linkedin.com/in/sagar-kathari-929212338" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="8" width="18" height="12" rx="2"/>
+                <path d="M9 8V5h6v3M3 13h18"/>
+              </svg>
+              <span>LinkedIn<br>sagar-kathari-929212338</span>
+            </a>
+          </li>
+          <li>
+            <!-- Replace [PHONE] with your number when you are ready to show it -->
+            <div class="contact-item cat-security">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 3h4l2 5-2.500 1.500a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>
+              </svg>
+              <span>Phone<br>[PHONE]</span>
+            </div>
+          </li>
+          <li>
+            <div class="contact-item cat-health">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/>
+                <circle cx="12" cy="10" r="2.500"/>
+              </svg>
+              <span>Location<br>Gadag, Karnataka, India</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Sagar S Kathari</p>
+      <ul class="footer-links">
+        <li><a href="mailto:sagarkathari18@gmail.com">Email</a></li>
+        <li><a href="https://github.com/pykathari-art" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/sagar-kathari-929212338" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

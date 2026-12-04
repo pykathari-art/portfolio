@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Resume and academic CV of Sagar S Kathari.">
+  <!-- The browser suggests the title as the file name when you save a PDF -->
+  <title>Sagar S Kathari | Resume</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='18' fill='%23f2b84b'/%3E%3Ctext x='18' y='23' text-anchor='middle' font-family='Arial' font-size='15' font-weight='bold' fill='%231c1403'%3ESK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- ===== Navigation bar ===== -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 36 36" aria-hidden="true">
+          <circle class="brand-circle" cx="18" cy="18" r="18"/>
+          <text class="brand-text" x="18" y="23" text-anchor="middle">SK</text>
+        </svg>
+        <span class="brand-name">Sagar S Kathari</span>
+        <span class="visually-hidden">Go to home page</span>
+      </a>
+
+      <div class="nav-actions">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light theme">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>
+          </svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>
+          </svg>
+        </button>
+
+        <button type="button" id="nav-toggle" class="icon-btn nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+
+      <ul id="nav-menu" class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">Bio Data</a></li>
+        <li><a href="resume.html" aria-current="page">Resume</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container">
+
+    <!-- Page heading and buttons are not printed -->
+    <div class="page-intro no-print">
+      <h1>Resume and CV</h1>
+      <p class="lead">Choose a version, then print it or save it as a PDF.</p>
+    </div>
+
+    <div class="resume-toolbar">
+      <!-- data-view holds the id of the version each button shows -->
+      <div class="segmented" role="group" aria-label="Choose a version">
+        <button type="button" class="resume-tab" data-view="view-resume" aria-pressed="true">One-page resume</button>
+        <button type="button" class="resume-tab" data-view="view-academic" aria-pressed="false">Academic CV</button>
+      </div>
+      <button type="button" id="print-btn" class="btn btn-primary">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 8V3h10v5M7 17H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-3M7 14h10v7H7z"/>
+        </svg>
+        Print / Save as PDF
+      </button>
+    </div>
+
+    <!-- ================= VERSION 1: ONE-PAGE RESUME ================= -->
+    <article id="view-resume" class="sheet resume-view is-active" aria-labelledby="resume-name">
+      <header class="sheet-header">
+        <h2 id="resume-name">Sagar S Kathari</h2>
+        <p>CSE Student | Embedded &amp; Networking Enthusiast</p>
+        <ul class="contact-line">
+          <li>Gadag, Karnataka, India</li>
+          <li>Phone: [PHONE]</li>
+          <li><a href="mailto:sagarkathari18@gmail.com">sagarkathari18@gmail.com</a></li>
+          <li><a href="https://github.com/pykathari-art">github.com/pykathari-art</a></li>
+          <li><a href="https://www.linkedin.com/in/sagar-kathari-929212338">linkedin.com/in/sagar-kathari-929212338</a></li>
+        </ul>
+      </header>
+
+      <section class="sheet-section">
+        <h3>Profile</h3>
+        <p>Computer Science and Engineering undergraduate experienced in building microcontroller-based IoT systems, analyzing network protocols with Wireshark and Scapy, and shipping rapid hackathon prototypes. Interested in embedded hardware, network security and full-stack development.</p>
+      </section>
+
+      <section class="sheet-section">
+        <h3>Education</h3>
+        <div class="entry">
+          <div class="entry-head">
+            <h4>B.E. Computer Science and Engineering</h4>
+            <span class="score">CGPA 7.6</span>
+          </div>
+          <p>SKSVMACET, Laxmeshwar (VTU). 5th semester, 2022 scheme.</p>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <h4>PUC / 12th</h4>
+            <span class="score">86%</span>
+          </div>
+          <p>[college, year]</p>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <h4>SSLC / 10th</h4>
+            <span class="score">84%</span>
+          </div>
+          <p>[school, year]</p>
+        </div>
+      </section>
+
+      <section class="sheet-section keep-together">
+        <h3>Technical skills</h3>
+        <!-- <dl> is a description list: a term (dt) and its details (dd) -->
+        <dl class="skill-list">
+          <dt>Languages</dt>
+          <dd>C++, Java, Python, HTML, CSS, JavaScript</dd>
+          <dt>Embedded and IoT</dt>
+          <dd>Arduino, ESP32, Mosquitto</dd>
+          <dt>Networking</dt>
+          <dd>Wireshark, Scapy</dd>
+          <dt>Tools and databases</dt>
+          <dd>Git, DBMS</dd>
+        </dl>
+      </section>
+
+      <section class="sheet-section">
+        <h3>Projects</h3>
+        <div class="entry">
+          <h4>secure-mqtt-iot</h4>
+          <p>Secure MQTT IoT system using ESP32, Mosquitto, Wireshark, Scapy and TLS/ACLs.</p>
+          <a href="https://github.com/pykathari-art/secure-mqtt-iot">github.com/pykathari-art/secure-mqtt-iot</a>
+        </div>
+        <div class="entry">
+          <h4>PID Line-Maze Solving Robot</h4>
+          <p>Line-maze solving robot built on Arduino Uno R3 using PID control.</p>
+          <a href="https://github.com/pykathari-art/Code-for-line-maze.-Robot-">github.com/pykathari-art/Code-for-line-maze.-Robot-</a>
+        </div>
+        <div class="entry">
+          <h4>lungscan-ai</h4>
+          <p>Health-care prototype built in a 24-hour hackathon during the 4th semester.</p>
+          <a href="https://github.com/pykathari-art/demo-health-care-">github.com/pykathari-art/demo-health-care-</a>
+        </div>
+      </section>
+
+      <section class="sheet-section keep-together">
+        <h3>Certifications and activities</h3>
+        <ul>
+          <li>NPTEL Elite, 92%: The Joy of Computing Using Python (IIT Madras)</li>
+          <li>NPTEL, 75%: Research Methodology</li>
+          <li>AICTE Field Activity: Sustainable Village Growth Initiative, Laxmeshwar</li>
+        </ul>
+      </section>
+
+      <section class="sheet-section keep-together">
+        <h3>Languages and hobbies</h3>
+        <p>Languages: English, Kannada, Hindi. Hobbies: Chess, Music, Coding, Movies.</p>
+      </section>
+
+      <!-- PRINT ONLY: hidden on screen, appears on paper and in the saved PDF -->
+      <div class="print-only">
+        <section class="sheet-section keep-together">
+          <h3>Personal details</h3>
+          <p>Date of birth: <time datetime="2006-02-18">18-02-2006</time>. Gender: Male. Nationality: Indian.</p>
+        </section>
+      </div>
+    </article>
+
+    <!-- ================= VERSION 2: DETAILED ACADEMIC CV ================= -->
+    <article id="view-academic" class="sheet resume-view" aria-labelledby="cv-name">
+      <header class="sheet-header">
+        <h2 id="cv-name">Sagar S Kathari</h2>
+        <p>Curriculum Vitae</p>
+        <ul class="contact-line">
+          <li>Gadag, Karnataka, India</li>
+          <li>Phone: [PHONE]</li>
+          <li><a href="mailto:sagarkathari18@gmail.com">sagarkathari18@gmail.com</a></li>
+          <li><a href="https://github.com/pykathari-art">github.com/pykathari-art</a></li>
+          <li><a href="https://www.linkedin.com/in/sagar-kathari-929212338">linkedin.com/in/sagar-kathari-929212338</a></li>
+        </ul>
+      </header>
+
+      <section class="sheet-section keep-together">
+        <h3>Career objective</h3>
+        <p>To solve real-world engineering problems through clean code and hands-on hardware integration, with a focus on embedded systems, network security and full-stack development.</p>
+      </section>
+
+      <section class="sheet-section">
+        <h3>Academic qualifications</h3>
+        <!-- tabindex="0" lets keyboard users scroll the table on small screens -->
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Academic qualifications table">
+          <table class="data-table cv-table">
+            <thead>
+              <tr>
+                <th scope="col">Qualification</th>
+                <th scope="col">Institution and year</th>
+                <th scope="col">Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>B.E. Computer Science and Engineering</td>
+                <td>SKSVMACET, Laxmeshwar (VTU). 2022 scheme, currently in 5th semester.</td>
+                <td>CGPA 7.6</td>
+              </tr>
+              <tr>
+                <td>PUC / 12th</td>
+                <td>[college, year]</td>
+                <td>86%</td>
+              </tr>
+              <tr>
+                <td>SSLC / 10th</td>
+                <td>[school, year]</td>
+                <td>84%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sheet-section keep-together">
+        <h3>Technical skills</h3>
+        <dl class="skill-list">
+          <dt>Programming languages</dt>
+          <dd>C++, Java, Python</dd>
+          <dt>Web technologies</dt>
+          <dd>HTML, CSS, JavaScript</dd>
+          <dt>Embedded and IoT</dt>
+          <dd>Arduino, ESP32, Mosquitto (MQTT broker)</dd>
+          <dt>Network analysis</dt>
+          <dd>Wireshark, Scapy</dd>
+          <dt>Tools and databases</dt>
+          <dd>Git, DBMS</dd>
+        </dl>
+      </section>
+
+      <section class="sheet-section">
+        <h3>Projects</h3>
+        <div class="entry">
+          <h4>secure-mqtt-iot: secure MQTT IoT system</h4>
+          <ul>
+            <li>IoT system in which ESP32 hardware communicates using MQTT through a Mosquitto broker.</li>
+            <li>Security measures: TLS encryption and access control lists (ACLs).</li>
+            <li>Network analysis tools: Wireshark and Scapy.</li>
+          </ul>
+          <a href="https://github.com/pykathari-art/secure-mqtt-iot">github.com/pykathari-art/secure-mqtt-iot</a>
+        </div>
+        <div class="entry">
+          <h4>PID Line-Maze Solving Robot</h4>
+          <ul>
+            <li>Robot that solves a line maze, built on the Arduino Uno R3.</li>
+            <li>Uses PID (Proportional, Integral, Derivative) control.</li>
+          </ul>
+          <a href="https://github.com/pykathari-art/Code-for-line-maze.-Robot-">github.com/pykathari-art/Code-for-line-maze.-Robot-</a>
+        </div>
+        <div class="entry">
+          <h4>lungscan-ai: health-care prototype</h4>
+          <ul>
+            <li>Prototype built in a 24-hour hackathon during the 4th semester.</li>
+          </ul>
+          <a href="https://github.com/pykathari-art/demo-health-care-">github.com/pykathari-art/demo-health-care-</a>
+        </div>
+      </section>
+
+      <section class="sheet-section">
+        <h3>Certifications</h3>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Certifications table">
+          <table class="data-table cv-table">
+            <thead>
+              <tr>
+                <th scope="col">Course</th>
+                <th scope="col">Offered through</th>
+                <th scope="col">Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>The Joy of Computing Using Python</td>
+                <td>NPTEL (IIT Madras)</td>
+                <td>Elite, 92%</td>
+              </tr>
+              <tr>
+                <td>Research Methodology</td>
+                <td>NPTEL</td>
+                <td>75%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sheet-section keep-together">
+        <h3>Field activity</h3>
+        <p>AICTE Field Activity: Sustainable Village Growth Initiative, Laxmeshwar.</p>
+      </section>
+
+      <section class="sheet-section keep-together">
+        <h3>Interests and languages</h3>
+        <dl class="skill-list">
+          <dt>Areas of interest</dt>
+          <dd>Embedded hardware, network security, full-stack development</dd>
+          <dt>Languages known</dt>
+          <dd>English, Kannada, Hindi</dd>
+          <dt>Hobbies</dt>
+          <dd>Chess, Music, Coding, Movies</dd>
+          <dt>Nationality</dt>
+          <dd>Indian</dd>
+        </dl>
+      </section>
+
+      <!-- PRINT ONLY: hidden on screen, appears on paper and in the saved PDF -->
+      <div class="print-only">
+        <section class="sheet-section keep-together">
+          <h3>Personal details</h3>
+          <dl class="skill-list">
+            <dt>Date of birth</dt>
+            <dd><time datetime="2006-02-18">18-02-2006</time></dd>
+            <dt>Gender</dt>
+            <dd>Male</dd>
+          </dl>
+        </section>
+      </div>
+
+      <section class="sheet-section keep-together">
+        <h3>Declaration</h3>
+        <p>I hereby declare that the information given above is true to the best of my knowledge.</p>
+        <!-- Blank lines to fill in by hand on the printed copy -->
+        <div class="signature-row">
+          <p>Place: ____________<br>Date: ____________</p>
+          <p>Signature: ____________<br>Sagar S Kathari</p>
+        </div>
+      </section>
+    </article>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Sagar S Kathari</p>
+      <ul class="footer-links">
+        <li><a href="mailto:sagarkathari18@gmail.com">Email</a></li>
+        <li><a href="https://github.com/pykathari-art" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/sagar-kathari-929212338" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

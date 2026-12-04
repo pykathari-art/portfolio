@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bio data of Sagar S Kathari: education, interests and languages.">
+  <title>Sagar S Kathari | Bio Data</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='18' fill='%23f2b84b'/%3E%3Ctext x='18' y='23' text-anchor='middle' font-family='Arial' font-size='15' font-weight='bold' fill='%231c1403'%3ESK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- ===== Navigation bar ===== -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 36 36" aria-hidden="true">
+          <circle class="brand-circle" cx="18" cy="18" r="18"/>
+          <text class="brand-text" x="18" y="23" text-anchor="middle">SK</text>
+        </svg>
+        <span class="brand-name">Sagar S Kathari</span>
+        <span class="visually-hidden">Go to home page</span>
+      </a>
+
+      <div class="nav-actions">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light theme">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>
+          </svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>
+          </svg>
+        </button>
+
+        <button type="button" id="nav-toggle" class="icon-btn nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+
+      <ul id="nav-menu" class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" aria-current="page">Bio Data</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <div class="container page-intro">
+      <h1>Bio Data</h1>
+      <p class="lead">Computer Science and Engineering undergraduate at SKSVMACET passionate about embedded hardware, network security, and full-stack development. Experienced in building microcontroller-based IoT systems, analyzing network protocols with Wireshark and Scapy, and shipping rapid hackathon prototypes. Always looking to solve real-world engineering problems through clean code and hands-on hardware integration.</p>
+    </div>
+
+    <!-- Bio data table -->
+    <section class="container section" aria-labelledby="details-title">
+      <h2 id="details-title">Personal information</h2>
+      <table class="data-table bio-table">
+        <caption class="visually-hidden">Bio data of Sagar S Kathari</caption>
+        <tbody>
+          <!-- scope="row" tells screen readers that each <th> labels its row -->
+          <tr><th scope="row">Full name</th><td>Sagar S Kathari</td></tr>
+          <tr><th scope="row">Course</th><td>B.E. Computer Science and Engineering, 5th semester</td></tr>
+          <tr><th scope="row">College</th><td>SKSVMACET, Laxmeshwar (VTU)</td></tr>
+          <tr><th scope="row">Nationality</th><td>Indian</td></tr>
+          <tr><th scope="row">Location</th><td>Gadag, Karnataka, India</td></tr>
+          <tr><th scope="row">Languages</th><td>English, Kannada, Hindi</td></tr>
+          <tr><th scope="row">Hobbies</th><td>Chess, Music, Coding, Movies</td></tr>
+          <tr><th scope="row">Email</th><td><a href="mailto:sagarkathari18@gmail.com">sagarkathari18@gmail.com</a></td></tr>
+          <tr><th scope="row">Phone</th><td>[PHONE]</td></tr>
+        </tbody>
+      </table>
+
+      <!-- PRINT ONLY: hidden on screen, appears on paper and in the saved PDF -->
+      <div class="print-only personal-details">
+        <dl>
+          <dt>Date of birth</dt>
+          <dd><time datetime="2006-02-18">18-02-2006</time></dd>
+          <dt>Gender</dt>
+          <dd>Male</dd>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Education timeline: an ordered list, newest first -->
+    <section class="container section" aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
+      <ol class="timeline">
+        <li class="current keep-together">
+          <h3>B.E. Computer Science and Engineering</h3>
+          <p>SKSVMACET, Laxmeshwar. Visvesvaraya Technological University (VTU).</p>
+          <p class="muted">Currently in 5th semester, 2022 scheme</p>
+          <p class="score">CGPA 7.6</p>
+        </li>
+        <li class="keep-together">
+          <h3>PUC / 12th</h3>
+          <p class="muted">[college, year]</p>
+          <p class="score">86%</p>
+        </li>
+        <li class="keep-together">
+          <h3>SSLC / 10th</h3>
+          <p class="muted">[school, year]</p>
+          <p class="score">84%</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Interests -->
+    <section class="container section" aria-labelledby="interests-title">
+      <h2 id="interests-title">Interests</h2>
+      <div class="two-column">
+        <div class="keep-together">
+          <h3>Technical interests</h3>
+          <ul class="tag-list">
+            <li class="tag">Embedded hardware</li>
+            <li class="tag">Network security</li>
+            <li class="tag">Full-stack development</li>
+          </ul>
+        </div>
+
+        <div class="keep-together">
+          <h3>Hobbies</h3>
+          <ul class="icon-list">
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 3v5h2l-1 9h10l-1-9h2V3h-3v2h-2V3h-2v2H9V3zM5 21h14v-4H5z"/>
+              </svg>
+              Chess
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 18V5l11-2v13"/>
+                <circle cx="6" cy="18" r="3"/>
+                <circle cx="17" cy="16" r="3"/>
+              </svg>
+              Music
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>
+              </svg>
+              Coding
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                <path d="M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5"/>
+              </svg>
+              Movies
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Languages -->
+    <section class="container section keep-together" aria-labelledby="languages-title">
+      <h2 id="languages-title">Languages</h2>
+      <ul class="tag-list">
+        <li class="tag">English</li>
+        <li class="tag">Kannada</li>
+        <li class="tag">Hindi</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Sagar S Kathari</p>
+      <ul class="footer-links">
+        <li><a href="mailto:sagarkathari18@gmail.com">Email</a></li>
+        <li><a href="https://github.com/pykathari-art" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/sagar-kathari-929212338" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
